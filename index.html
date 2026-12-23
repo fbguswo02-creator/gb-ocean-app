@@ -74,7 +74,7 @@ p.lead{color:var(--mute);margin:0 0 16px;font-size:15px}
 #v-login .err{color:#d3401a;font-size:14.5px;min-height:1.4em;margin:0}
 #v-login .demo{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
 .pi{cursor:default}
-.pi a.room{margin-left:auto;flex:none;background:#fee500;color:#191919;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:flex;align-items:center}
+.pi{flex-wrap:wrap}.pi a.room+a.room{margin-left:6px}.pi a.room{margin-left:auto;flex:none;background:#fee500;color:#191919;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:flex;align-items:center}
 .top button{border:1px solid #d5dee6;background:#fff;color:#33475b;border-radius:9px;padding:6px 10px;font-size:13px;min-height:36px}
 .top .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#33475b}
 body.out nav.tabs,body.out header{display:none}
@@ -429,8 +429,9 @@ function renderNow(){
  $('#now').innerHTML=`<div class="st">${Y}.${M}.${today.getDate()} 기준 · <b>${esc(COMPANY?COMPANY.name:'')} · ${sel.length}개 프로그램</b></div><h2>지금은 ‘${s.t}’ 단계</h2><p>${msg}</p><div class="bar">${S.map((x,j)=>`<i class="${j<i?'done':j===i?'on':''}"></i>`).join('')}</div>`;
 }
 
+function roomsOf(id){return Array.isArray(ROOMS)?ROOMS.filter(r=>r.prog===id&&/^https:\/\//.test(r.url)):(ROOMS[id]?[{url:ROOMS[id],label:''}]:[])}
 function renderPick(){
- $('#plist').innerHTML=sel.length?P.filter(p=>sel.includes(p.id)).map(p=>`<div class="pi on"><span class="bx">✓</span><span><b>${p.n}</b><span>${p.c} · ${p.max}</span></span>${ROOMS[p.id]?`<a class="room" href="${esc(ROOMS[p.id])}" target="_blank" rel="noopener">단톡방 입장</a>`:''}</div>`).join(''):'<div class="empty">등록된 프로그램이 없습니다. 센터에 문의해 주세요.</div>';
+ $('#plist').innerHTML=sel.length?P.filter(p=>sel.includes(p.id)).map(p=>`<div class="pi on"><span class="bx">✓</span><span><b>${p.n}</b><span>${p.c} · ${p.max}</span></span>${roomsOf(p.id).map(r=>`<a class="room" href="${esc(r.url)}" target="_blank" rel="noopener">${r.label?esc(r.label)+' ':''}단톡방</a>`).join('')}</div>`).join(''):'<div class="empty">등록된 프로그램이 없습니다. 센터에 문의해 주세요.</div>';
 }
 
 function renderTodo(){
