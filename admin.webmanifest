@@ -1,0 +1,15 @@
+{
+  "id": "./admin.html",
+  "name": "경북창투 사업길라잡이 관리자",
+  "short_name": "경북창투 관리자",
+  "start_url": "./admin.html#ask",
+  "scope": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3a5b",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
