@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>경북창투 관리자</title>
+<link rel="manifest" href="admin.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b3a5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="경북창투 관리자">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--sea:#0b3a5b;--sea2:#11507c;--bg:light-dark(#ffffff,#071c2c);--card:light-dark(#f2f6f9,#0d2a40);--ink:light-dark(#0c1e2c,#e8f1f7);--mute:light-dark(#5a6b78,#9fb3c2);--line:light-dark(#dbe4eb,#1d3d55);--acc:#ff6b3d;--ok:light-dark(#0f7a5c,#4fd1a5)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;padding-bottom:84px;word-break:keep-all}
+button,input,textarea,select{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--sea);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));position:sticky;top:0;z-index:4}
+.top img{width:32px;height:32px;border-radius:8px;background:#fff}
+.top h1{font-size:17px;margin:0;flex:1}
+.top h1 small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.top button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:5px 12px;min-height:36px;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{font-size:21px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.view{display:none}.view.on{display:block}
+.login{max-width:380px;margin:40px auto;display:grid;gap:12px}
+.login h2{display:block}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input[type=text],input[type=password],textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.go{background:var(--sea);color:#fff;border:0;border-radius:12px;min-height:48px;font-weight:700;font-size:16px;width:100%;cursor:pointer}
+.go:disabled{opacity:.6}
+.sub2{background:var(--bg);color:var(--sea2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer}
+.err{color:#d33;font-size:14px;min-height:20px;margin:0}
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:38px;padding:0 14px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card.new{border-color:var(--acc)}
+.card .d{font-size:12.5px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card h3{font-size:16px;margin:4px 0}
+.card p{margin:0;font-size:14.5px;white-space:pre-line}
+.card .ct{font-size:14px;margin-top:6px}
+.card .ct a{color:var(--sea2);font-weight:700}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--card);color:var(--mute)}
+.st.wait{background:light-dark(#fff1eb,#3a1e14);color:var(--acc)}
+.st.done{background:light-dark(#e6f5ec,#15291c);color:var(--ok)}
+.ans{margin-top:10px;background:var(--card);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.ans b{font-size:13px;color:var(--sea2)}
+.ans small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.af{margin-top:10px;display:grid;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:block;font-weight:500}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;cursor:pointer}
+.chips input:checked+span{background:var(--sea);color:#fff;border-color:var(--sea)}
+.chips input:focus-visible+span{outline:3px solid var(--acc)}
+.nf{display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.ck{display:flex;align-items:center;gap:8px;font-weight:500}
+.ck input{width:20px;height:20px}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.badge{background:var(--acc);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;min-width:20px;text-align:center;line-height:20px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;min-height:58px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600;position:relative}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav a.on{color:var(--acc)}
+nav a .badge{position:absolute;top:4px;left:calc(50% + 8px)}
+body.out nav,body.out .top button{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0c1e2c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+</style>
+</head>
+<body class="out">
+<div class="top"><img src="icon-192.png" alt=""><h1>경북창투 관리자<small id="me">사업길라잡이 운영</small></h1><button type="button" id="reload">새로고침</button><button type="button" id="logout">로그아웃</button></div>
+<main>
+<section class="view on" id="v-login">
+  <form class="login" id="loginf">
+    <h2>관리자 로그인</h2>
+    <p class="hint">구글 시트 <b>관리자</b> 탭에 등록된 아이디와 비밀번호로 들어옵니다. 이 기기에서는 다음부터 자동으로 로그인됩니다.</p>
+    <label>아이디<input type="text" id="lg-id" autocomplete="username" required></label>
+    <label>비밀번호<input type="password" id="lg-pw" autocomplete="current-password" required></label>
+    <p class="err" id="lg-err"></p>
+    <button class="go" id="lg-btn">로그인</button>
+    <p class="hint" id="lg-demo" hidden>미리보기: 아이디 demo / 비밀번호 0000</p>
+  </form>
+</section>
+
+<section class="view" id="v-ask">
+  <h2>애로사항</h2>
+  <p class="hint">기업이 앱에서 보낸 질문입니다. 답변을 보내면 기업 앱과 기업 담당자 메일로 바로 전달됩니다.</p>
+  <div class="seg" id="askseg"><button type="button" data-af="wait" class="on">답변 대기</button><button type="button" data-af="all">전체</button></div>
+  <div id="asklist"></div>
+</section>
+
+<section class="view" id="v-req">
+  <h2>연결 요청</h2>
+  <p class="hint">네트워크 탭에서 들어온 기업 간 연결 요청입니다. 두 회사를 이어준 뒤 상태를 바꿔 두세요.</p>
+  <div class="seg" id="reqseg"><button type="button" data-rf="wait" class="on">처리 전</button><button type="button" data-rf="all">전체</button></div>
+  <div id="reqlist"></div>
+</section>
+
+<section class="view" id="v-notice">
+  <h2>공지 올리기</h2>
+  <form class="nf" id="nf">
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">누구에게 보일까요</legend><div class="chips" id="tg"></div></fieldset>
+    <label>제목<input type="text" id="n-t" required maxlength="100"></label>
+    <label>내용<textarea id="n-b" rows="6" required maxlength="3000"></textarea></label>
+    <label class="ck"><input type="checkbox" id="n-pin">맨 위에 고정</label>
+    <label class="ck"><input type="checkbox" id="n-mail">대상 기업 담당자에게 메일로도 보내기</label>
+    <button class="go" type="submit">공지 올리기</button>
+  </form>
+  <h2 style="font-size:17px">올린 공지</h2>
+  <div id="nlist"></div>
+</section>
+</main>
+<nav id="tabs">
+  <a href="#ask" data-v="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>애로사항</a>
+  <a href="#req" data-v="req"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg>연결요청</a>
+  <a href="#notice" data-v="notice"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>공지</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzuOQN64ABo_ZnGIRFGDJyGQPR9bgHleK499WEGD4pQthF7ydIb4di4jileo6dqhNY/exec';
+const DEMO=!API_URL;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fd=d=>esc(String(d||'').replaceAll('-','.'));
+let auth=ls.get('gb_admin',null),D={asks:[],reqs:[],notices:[],progs:[]},af='wait',rf='wait',armed=null;
+
+/* 미리보기용 가짜 서버 */
+let M={asks:[{id:3,d:'2026-12-23',c:'가나수산',prog:'빌드업',t:'비교견적서 날짜 질문',b:'비교견적서도 견적서와 같은 날짜여야 하나요?',ct:'김대리 010-0000-0000',a:'',by:'',ad:'',st:'접수'},{id:2,d:'2026-12-21',c:'다라식품',prog:'마케팅고도화',t:'패키지 변경',b:'패키지를 바꿀 수 있나요?',ct:'',a:'변경 신청서를 내 주세요.',by:'류현재',ad:'2026-12-22',st:'답변완료'}],
+ reqs:[{id:2,d:'2026-12-22',c:'가나수산',ct:'010-0000-0000',to:'마바푸드',ty:'원료 공급·구매',b:'부산물 구매 희망',st:'접수'}],
+ notices:[{id:2,d:'2026-12-20',target:'전체',t:'협약 안내',b:'협약 서류를 준비해 주세요.',pin:true,mailed:''}],
+ progs:['빌드업','IR데모데이','예비스타','시장확대형','마케팅고도화','유통활성화','국내전시','해외전시','수출상담회','품질인증','역량교육','서울푸드','부산수산엑스포'],companies:12};
+function mock(b){
+ if(b.id!=='demo'||b.pw!=='0000')return {ok:false,error:'아이디 또는 비밀번호가 맞지 않습니다.'};
+ const now=new Date().toISOString().slice(0,10);
+ if(b.action==='admin_data')return {ok:true,me:'미리보기 관리자',...JSON.parse(JSON.stringify(M))};
+ if(b.action==='admin_answer'){const a=M.asks.find(x=>x.id===b.row);Object.assign(a,{a:b.text,by:'미리보기 관리자',ad:now,st:'답변완료'});return {ok:true}}
+ if(b.action==='admin_request_status'){M.reqs.find(x=>x.id===b.row).st=b.st;return {ok:true}}
+ if(b.action==='admin_notice'){M.notices.unshift({id:M.notices.length+9,d:now,target:b.target,t:b.t,b:b.b,pin:!!b.pin,mailed:b.mail?now:''});return {ok:true,sent:b.mail?3:0}}
+ if(b.action==='admin_notice_delete'){M.notices=M.notices.filter(x=>x.id!==b.row);return {ok:true}}
+ return {ok:false,error:'unknown'};
+}
+async function api(body){
+ body={...body,id:auth.id,pw:auth.pw};
+ if(DEMO){await new Promise(r=>setTimeout(r,300));return mock(body)}
+ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ return r.json();
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+async function load(quiet){
+ try{
+  const d=await api({action:'admin_data'});
+  if(!d.ok){if(/맞지 않|중지|잠겼/.test(d.error||'')){logout();$('#lg-err').textContent=d.error}else toast(d.error);return false}
+  D=d;$('#me').textContent=(d.me||'')+' · 등록 기업 '+(d.companies??'-')+'곳';render();if(!quiet)toast('최신 내용으로 바꿨어요');return true;
+ }catch(e){toast('서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');return false}
+}
+function badge(v,n){const a=document.querySelector('nav a[data-v='+v+']');a.querySelector('.badge')?.remove();if(n)a.insertAdjacentHTML('beforeend',`<span class="badge">${n}</span>`)}
+function render(){
+ const wait=D.asks.filter(a=>!a.a),rwait=D.reqs.filter(r=>!/완료|보류/.test(r.st));
+ badge('ask',wait.length);badge('req',rwait.length);
+ const al=af==='wait'?wait:D.asks;
+ $('#asklist').innerHTML=al.length?al.map(a=>`<div class="card ${a.a?'':'new'}"><div class="d"><span>${fd(a.d)}</span><b style="color:var(--ink)">${esc(a.c)}</b>${a.prog?`<span>· ${esc(a.prog)}</span>`:''}<span class="st ${a.a?'done':'wait'}">${a.a?'답변완료':'답변 대기'}</span></div><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p>${a.ct?`<div class="ct">연락처 ${telLink(a.ct)}</div>`:''}
+  ${a.a?`<div class="ans"><b>${esc(a.by)} 답변</b><p>${esc(a.a)}</p><small>${fd(a.ad)}</small></div>`:`<form class="af" data-ask="${a.id}" data-t="${esc(a.t)}"><textarea rows="3" required maxlength="2000" placeholder="답변을 적어 주세요. 기업 앱과 메일로 전달됩니다."></textarea><button class="go" type="submit">답변 보내기</button></form>`}</div>`).join(''):`<div class="empty">${af==='wait'?'답변할 문의가 없습니다.':'아직 들어온 문의가 없습니다.'}</div>`;
+ const rl=rf==='wait'?rwait:D.reqs;
+ $('#reqlist').innerHTML=rl.length?rl.map(r=>`<div class="card ${/완료|보류/.test(r.st)?'':'new'}"><div class="d"><span>${fd(r.d)}</span><span class="st ${/완료/.test(r.st)?'done':/보류/.test(r.st)?'':'wait'}">${esc(r.st||'접수')}</span></div><h3>${esc(r.c)} → ${esc(r.to)}</h3><p><b>${esc(r.ty)}</b>${r.b?'\n'+esc(r.b):''}</p>${r.ct?`<div class="ct">요청 기업 연락처 ${telLink(r.ct)}</div>`:''}<div class="row"><button type="button" class="sub2" data-rq="${r.id}" data-st="연결완료">연결완료</button><button type="button" class="sub2" data-rq="${r.id}" data-st="보류">보류</button><button type="button" class="sub2" data-rq="${r.id}" data-st="접수">처리 전으로</button></div></div>`).join(''):`<div class="empty">${rf==='wait'?'처리할 요청이 없습니다.':'아직 들어온 요청이 없습니다.'}</div>`;
+ if(!$('#tg').children.length)$('#tg').innerHTML=['전체',...(D.progs||[])].map((p,i)=>`<label><input type="checkbox" value="${esc(p)}" ${i===0?'checked':''}><span>${esc(p)}</span></label>`).join('');
+ $('#nlist').innerHTML=D.notices.length?D.notices.map(n=>`<div class="card"><div class="d"><span>${fd(n.d)}</span><span class="st">${esc(n.target||'전체')}</span>${n.pin?'<span class="st wait">고정</span>':''}${n.mailed?`<span>· 메일 보냄</span>`:''}</div><h3>${esc(n.t)}</h3><p>${esc(n.b)}</p><div class="row"><button type="button" class="sub2" data-del="${n.id}" data-t="${esc(n.t)}">${armed===n.id?'한 번 더 누르면 삭제':'삭제'}</button></div></div>`).join(''):'<div class="empty">올린 공지가 없습니다.</div>';
+}
+function telLink(ct){const m=String(ct).match(/01[0-9][-\s]?\d{3,4}[-\s]?\d{4}/);return m?esc(ct).replace(esc(m[0]),`<a href="tel:${m[0].replace(/\D/g,'')}">${esc(m[0])}</a>`):esc(ct)}
+
+function show(v){
+ if(!auth){document.body.classList.add('out');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-login'));$('#lg-demo').hidden=!DEMO;return}
+ document.body.classList.remove('out');
+ if(!['ask','req','notice'].includes(v))v='ask';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ scrollTo(0,0);
+}
+function logout(){auth=null;ls.del('gb_admin');D={asks:[],reqs:[],notices:[],progs:[]};$('#tg').innerHTML='';show()}
+async function login(f){
+ const id=$('#lg-id').value.trim(),pw=$('#lg-pw').value,btn=$('#lg-btn');$('#lg-err').textContent='';
+ btn.disabled=true;btn.textContent='확인 중...';
+ auth={id,pw};
+ try{
+  const ok=await load(true);
+  if(ok){ls.set('gb_admin',auth);f.reset();location.hash='ask';show('ask')}
+  else if(auth===null||!$('#lg-err').textContent){auth=null;if(!$('#lg-err').textContent)$('#lg-err').textContent='로그인하지 못했습니다.'}
+ }finally{btn.disabled=false;btn.textContent='로그인'}
+}
+async function act(body,okMsg,btn){
+ if(btn){btn.disabled=true}
+ try{const r=await api(body);if(!r.ok){toast(r.error||'처리하지 못했어요');return null}if(okMsg)toast(typeof okMsg==='function'?okMsg(r):okMsg);await load(true);return r}
+ catch(e){toast('서버에 연결하지 못했어요.');return null}
+ finally{if(btn)btn.disabled=false}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='logout'){logout();return}
+ if(b.id==='reload'){load();return}
+ if(b.dataset.af){af=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>x.classList.toggle('on',x===b));render()}
+ else if(b.dataset.rf){rf=b.dataset.rf;document.querySelectorAll('[data-rf]').forEach(x=>x.classList.toggle('on',x===b));render()}
+ else if(b.dataset.rq){act({action:'admin_request_status',row:+b.dataset.rq,st:b.dataset.st},'상태를 "'+b.dataset.st+'"(으)로 바꿨어요',b)}
+ else if(b.dataset.del){const id=+b.dataset.del;if(armed!==id){armed=id;render();setTimeout(()=>{if(armed===id){armed=null;render()}},4000);return}armed=null;act({action:'admin_notice_delete',row:id,t:b.dataset.t},'공지를 지웠어요',b)}
+});
+document.addEventListener('change',e=>{
+ if(e.target.closest('#tg')){const all=$('#tg input[value="전체"]');if(e.target===all&&all.checked)$('#tg').querySelectorAll('input').forEach(i=>{if(i!==all)i.checked=false});else if(e.target!==all&&e.target.checked)all.checked=false}
+});
+addEventListener('submit',async e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==='loginf'){login(f);return}
+ if(f.dataset.ask){const text=f.querySelector('textarea').value.trim();if(!text)return;await act({action:'admin_answer',row:+f.dataset.ask,t:f.dataset.t,text},'답변을 보냈어요. 기업 앱과 메일로 전달됩니다.',f.querySelector('button'));return}
+ if(f.id==='nf'){
+  const tg=[...$('#tg').querySelectorAll('input:checked')].map(i=>i.value);
+  if(!tg.length){toast('보일 대상을 골라 주세요');return}
+  const r=await act({action:'admin_notice',target:tg.includes('전체')?'전체':tg.join(', '),t:$('#n-t').value.trim(),b:$('#n-b').value.trim(),pin:$('#n-pin').checked,mail:$('#n-mail').checked},r=>'공지를 올렸어요'+(r.sent?` · 메일 ${r.sent}곳 발송`:''),f.querySelector('.go'));
+  if(r){f.reset();$('#tg').querySelectorAll('input').forEach((i,k)=>i.checked=k===0)}
+ }
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+if(auth){show(location.hash.slice(1));load(true)}else show();
+</script>
+</body>
+</html>
