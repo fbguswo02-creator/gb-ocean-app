@@ -144,9 +144,68 @@ details.more summary{cursor:pointer;font-weight:700;min-height:36px;display:flex
 .empty{text-align:center;padding:30px 10px;color:var(--mute)}
 .empty .go{max-width:320px;margin:14px auto 0}
 .legend{font-size:13px;color:var(--mute);margin:0 0 14px}
+.pc .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pc .facts div{font-size:12px;padding:7px 8px;line-height:1.3}.pc .facts div b{font-size:13px;margin-bottom:2px}
+.ptabs{display:flex;gap:6px;overflow-x:auto;margin:2px -2px 10px;padding:2px 2px 4px}
+.ptabs:empty{display:none}
+.ptabs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:40px;font:inherit;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.ptabs button small{font-size:12px;font-weight:600;color:var(--mute)}
+.ptabs button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.ptabs button.on small{color:#cfe3f1}
+.h4r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.h4r h4{margin:0!important}
+.h4r .cnt{font-size:13px;color:var(--mute);font-weight:700}
+.pbar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:8px}.pbar i{display:block;height:100%;background:var(--ok)}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:560px){.cg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cg button{display:flex;gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 8px;min-height:46px;font:inherit;line-height:1.2;min-width:0}
+.cg .bx{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.cg .tx{min-width:0}
+.cg .t{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg small{display:block;font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.cg button.ok{background:light-dark(#eef8f1,#15291c);border-color:light-dark(#bfe3cb,#2b5a3a)}
+.cg button.ok .bx{background:var(--ok);border-color:var(--ok)}
+.cg button.c2{grid-column:1/-1}
+ul.todo.sm li{font-size:14.5px}
+details.ex{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;background:var(--card)}
+details.ex summary{cursor:pointer;font-weight:700;min-height:42px;display:flex;align-items:center;gap:6px}
+details.ex summary small{font-weight:500;color:var(--mute);font-size:13px}
+.exset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+@media (min-width:560px){.exset{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dc{position:relative;background:#fff;color:#1d2733;border:1px solid #d6dde4;border-radius:6px;padding:8px 7px 7px;font-size:11px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:2px;min-height:112px}
+.dc b{font-size:12px;border-bottom:2px solid #0b3a5b;padding-bottom:3px;margin-bottom:3px;letter-spacing:-.3px}
+.dc i{font-style:normal;color:#56616d;border-bottom:1px dashed #e1e6eb;padding-bottom:1px}
+.dc em{font-style:normal;margin-top:auto;font-weight:700;color:#0b3a5b;font-size:10.5px}
+.dc.tax b{border-color:#d33}.dc.tax:after{content:'';position:absolute;right:5px;top:5px;width:16px;height:16px;border:2px solid #d33;border-radius:50%;opacity:.55}
+.dc.two{box-shadow:4px 4px 0 -1px #fff,4px 4px 0 0 #d6dde4,0 1px 2px rgba(0,0,0,.08);margin-right:4px}
+.dc.phone{background:#1d2733;border-color:#1d2733;border-radius:12px;padding:6px;color:#fff;grid-column:span 1}
+.dc.phone b{border:0;color:#fff;text-align:center;font-size:11.5px;margin:0}
+.dc.phone .scr{background:#fff;color:#1d2733;border-radius:7px;padding:6px 5px;display:flex;flex-direction:column;gap:1px;font-size:10px;text-align:center}
+.dc.phone .scr .okc{width:18px;height:18px;border-radius:50%;background:#2a9d5c;color:#fff;margin:0 auto 2px;display:grid;place-items:center;font-size:11px;font-weight:800}
+.dc.phone .scr strong{font-size:12.5px}
+.dc.phone em{color:#ffd28a;text-align:center;margin-top:4px}
+.exn{font-size:13.5px;margin:10px 0 0;color:var(--ink)}
+.exn b{color:var(--acc)}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.fd{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+.fd b{font-size:13.5px}.fd span{color:var(--mute)}
+.fd.on{border-color:var(--acc)}.fd .plus{color:var(--acc);font-weight:700}
+.exq{font-size:13.5px;font-weight:700;margin:14px 0 0}
+.akf{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.akf label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.akf input,.akf textarea,.akf select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ak{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ak .d{font-size:12.5px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ak h3{font-size:16px;margin:4px 0}
+.ak p{margin:0;font-size:14.5px;white-space:pre-line}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--card);color:var(--mute)}
+.st.done{background:light-dark(#e6f5ec,#15291c);color:var(--ok)}
+.ans{margin-top:10px;background:var(--card);border-radius:10px;padding:10px 12px}
+.ans b{font-size:13px;color:var(--sea2)}
+.ans small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
 </style>
 <section class="view" id="v-todo">
   <h2 class="sec">내 할 일</h2>
+  <div class="ptabs" id="ptabs" role="tablist" aria-label="프로그램"></div>
   <p class="lead" id="todoLead"></p>
   <p class="dl">모든 프로그램은 <b>협약일부터 10월 31일까지</b> 사업수행·결과보고·정산을 모두 마쳐야 합니다.</p>
   <div class="stepper" id="stepper"></div>
@@ -165,6 +224,20 @@ details.more summary{cursor:pointer;font-weight:700;min-height:36px;display:flex
 .contact b{font-size:17px}
 .contact p{margin:6px 0 0;font-size:15px;opacity:.9}
 </style>
+<section class="view" id="v-ask">
+  <h2 class="sec">애로사항</h2>
+  <p class="lead">사업을 하다 막히는 점을 센터 담당자에게 바로 물어보세요. 답변은 여기와 등록된 메일로 드립니다.</p>
+  <form class="akf" id="askf">
+    <label>어떤 프로그램 관련인가요<select id="ak-p"></select></label>
+    <label>제목<input id="ak-t" required maxlength="100" placeholder="예: 비교견적서 날짜 질문"></label>
+    <label>내용<textarea id="ak-b" required rows="4" maxlength="2000" placeholder="상황을 적어 주세요. 파일이 필요하면 담당자가 연락드립니다."></textarea></label>
+    <label>연락받을 번호 <small style="font-weight:400;color:var(--mute)">(선택)</small><input id="ak-c" inputmode="tel" maxlength="100" placeholder="이름, 휴대폰"></label>
+    <button class="go" type="submit">센터에 보내기</button>
+  </form>
+  <h3 style="font-size:16px;margin:0 0 8px">보낸 문의</h3>
+  <div id="aklist"></div>
+</section>
+
 <section class="view" id="v-notice">
   <h2 class="sec">센터 공지</h2>
   <p class="lead">경북 해양수산 창업투자지원센터에서 올리는 안내입니다.</p>
@@ -269,11 +342,11 @@ details.more summary{cursor:pointer;font-weight:700;min-height:36px;display:flex
 </main>
 
 <style>
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;min-height:58px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;min-height:58px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:-.3px;white-space:nowrap;position:relative}
 nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav.tabs a.on{color:var(--acc)}
-nav.tabs a .dot{position:absolute;margin-left:18px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+nav.tabs a .dot{position:absolute;top:7px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
 </style>
 <nav class="tabs" id="tabs">
   <a href="#todo" data-v="todo"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>내 할 일</a>
@@ -281,6 +354,7 @@ nav.tabs a .dot{position:absolute;margin-left:18px;width:8px;height:8px;border-r
   <a href="#notice" data-v="notice"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>공지</a>
   <a href="#lib" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 4h6l2 3h8v13H4z"/></svg>자료실</a>
   <a href="#net" data-v="net"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l2.5 8M15.5 7.5l-2.5 8M9 6h6"/></svg>네트워크</a>
+  <a href="#ask" data-v="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4"/><path d="M12 15.5v.01"/></svg>애로사항</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -365,7 +439,7 @@ function tasks(p,k){
    T.push('협약 내용대로 사업 수행 — 결과보고와 정산까지 10월 31일 전에 모두 마무리','자부담은 지원금의 10% 이상 집행','금형·동판 제작, 기계·장비 구입 등 자산취득성 항목과 내부 인건비·범용 물품(PC·사무용품)은 집행 불가','중간 모니터링 2회 대응(현장실사·진도점검·컨설팅)','사업비 항목·금액 변경은 집행 전에 변경 신청서로 센터와 협의','집행 증빙은 비목별로 모아두기: 비목마다 수행사가 다르면 비목별로 서류 한 세트씩, 수행사 한 곳이 여러 비목을 맡으면 거래명세서·견적서·비교견적서에 모두 담아 한 세트로');
    if(p.id==='mktup')T.push('선택한 패키지(최대 2개) 범위 안에서만 집행');
    if(p.id==='dist')T.push('물류비가 전체 사업비 50%를 넘지 않는지 확인');
-   D.push(['전자세금계산서','수행사별 1세트'],['거래명세서','수행사별 1세트 · 맡은 비목 모두 기재'],['견적서','수행사'],['비교견적서 2부','다른 업체 견적'],['사업자등록증','수행사'],['통장사본','수행사'],['자부담 이체확인증','자부담 건 전부'],['결과물 사진·캡처','진행 과정 포함']);
+   D.push(['전자세금계산서','수행사 발행'],['거래명세서','맡은 비목 모두'],['견적서','수행사'],['비교견적서 2부','다른 업체 2곳'],['사업자등록증','수행사'],['통장사본','수행사 명의'],['자부담 이체확인','자부담 낸 수행사만 · 캡처'],['결과물 사진·캡처','진행 과정 포함']);
   }else if(p.ov){
    T.push('참가 일정·준비물 안내 확인','해외마케팅 사전간담회 참석','항공·제품 운송·샘플 준비','현장 상담 기록과 바이어 명함 정리');
    D.push(['영문 카탈로그·제품소개서',''],['수출용 샘플',''],['상담일지','바이어별 기록']);
@@ -402,16 +476,19 @@ const $=s=>document.querySelector(s);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let auth=ls.get('gb_auth',null),D0=ls.get('gb_data',null),sel=[],done=ls.get('gb_done',{}),step=null;
-let NOTICES=[],FILES=[],ROOMS={},COMPANY=null;
+let NOTICES=[],FILES=[],ROOMS={},COMPANY=null,ASKS=[],curP=ls.get('gb_curp','');
+const SN={buildup:'빌드업',ir:'IR데모데이',prestar:'예비스타',market:'시장확대형',mktup:'마케팅고도화',dist:'유통활성화',expo:'국내전시',ovexpo:'해외전시',ovmeet:'수출상담회',cert:'품질인증',edu:'역량교육'};
+let DEMO_ASKS=[{id:2,d:'2026-12-20',prog:'빌드업',t:'비교견적서 날짜 질문',b:'비교견적서도 견적서와 같은 날짜여야 하나요?',a:'같은 날일 필요는 없고, 수행사를 정하기 전 날짜면 됩니다.',ad:'2026-12-21',st:'답변완료'}];
 const DEMO=!API_URL;
 function mock(body){
  if(body.action==='data'){
   if(String(body.code).trim()!=='000000'||!String(body.biz).trim())return {ok:false,error:'사업자등록번호(또는 대표자명) 또는 접속코드가 맞지 않습니다.'};
   return {ok:true,company:{name:'미리보기 기업',biz:String(body.biz).replace(/\D/g,''),programs:['buildup','mktup']},
    notices:[{d:'2026-12-23',target:'전체',t:'미리보기 공지(전체 대상)',b:'실제 공지는 구글 시트 "공지" 탭에 쓰면 여기에 나옵니다.',pin:true},{d:'2026-12-23',target:'빌드업',t:'미리보기 공지(빌드업 대상)',b:'대상을 빌드업으로 적은 공지는 빌드업 기업에게만 보입니다.',pin:false}],
-   files:[],rooms:{}};
+   files:[],rooms:{},asks:DEMO_ASKS};
  }
  if(body.action==='request')return {ok:true};
+ if(body.action==='ask'){DEMO_ASKS=[{id:DEMO_ASKS.length+3,d:new Date().toISOString().slice(0,10),prog:SN[body.prog]||'',t:body.title,b:body.body,a:'',ad:'',st:'접수'},...DEMO_ASKS];return {ok:true}}
  return {ok:false,error:'unknown'};
 }
 async function api(body){
@@ -420,7 +497,7 @@ async function api(body){
  return r.json();
 }
 function apply(d){
- COMPANY=d.company;NOTICES=d.notices||[];FILES=d.files||[];ROOMS=d.rooms||{};
+ COMPANY=d.company;NOTICES=d.notices||[];FILES=d.files||[];ROOMS=d.rooms||{};ASKS=d.asks||[];
  sel=P.map(p=>p.id).filter(id=>(COMPANY.programs||[]).includes(id));
 }
 
@@ -441,35 +518,78 @@ function renderPick(){
  $('#plist').innerHTML=sel.length?P.filter(p=>sel.includes(p.id)).map(p=>`<div class="pi on"><span class="bx">✓</span><span><b>${p.n}</b><span>${p.c} · ${p.max}</span></span>${roomsOf(p.id).map(r=>`<a class="room" href="${esc(r.url)}" target="_blank" rel="noopener">${r.label?esc(r.label)+' ':''}단톡방</a>`).join('')}</div>`).join(''):'<div class="empty">등록된 프로그램이 없습니다. 센터에 문의해 주세요.</div>';
 }
 
+const EX=`<details class="ex" open><summary>지출서류 한 세트 예시 <small>수행사 1곳 기준</small></summary>
+<div class="exset">
+<div class="dc tax"><b>전자세금계산서</b><i>공급자 A수행사</i><i>받는 곳 우리 회사</i><em>합계 (부가세 포함)</em></div>
+<div class="dc"><b>거래명세서</b><i>① 디자인</i><i>② 홍보영상</i><em>맡은 비목 모두 기재</em></div>
+<div class="dc"><b>견적서</b><i>A수행사</i><i>항목·금액</i><em>선정한 수행사</em></div>
+<div class="dc two"><b>비교견적서 2부</b><i>B사 견적</i><i>C사 견적</i><em>같은 내용, 다른 업체</em></div>
+<div class="dc"><b>사업자등록증</b><i>A수행사</i><i>사본</i><em>수행사 것</em></div>
+<div class="dc"><b>통장사본</b><i>A수행사 명의</i><i>계좌번호</i><em>수행사 것</em></div>
+<div class="dc phone"><b>자부담 이체확인</b><div class="scr"><span class="okc">✓</span><span>이체 완료</span><strong>500,000원</strong><span>받는 분 A수행사</span><span>보낸 계좌 우리 회사 대표계좌</span></div><em>폰뱅킹 캡처 1장</em></div>
+</div>
+<p class="exn">자부담 이체확인은 <b>자부담을 낸 수행사 세트에만</b> 붙입니다. 대표계좌에서 그 수행사로 보낸 내역이 보이는 폰뱅킹 화면 캡처 한 장이면 됩니다.</p>
+<p class="exq">예) 비목 3개 · 수행사 3곳 · 자부담은 A에만 냈다면</p>
+<div class="fs"><div class="fd on"><b>A수행사</b><span>기본 6종</span><span class="plus">+ 자부담 이체확인</span></div><div class="fd"><b>B수행사</b><span>기본 6종</span></div><div class="fd"><b>C수행사</b><span>기본 6종</span></div></div>
+<p class="exn">수행사 1곳이 여러 비목을 맡았다면 서류는 1세트만 만들고, 거래명세서·견적서에 맡은 내용을 모두 적습니다.</p>
+</details>`;
+function docCount(p,k){let tot=0,ok=0;tasks(p,k).D.forEach(([n])=>{tot++;if(done[p.id+':'+k+':'+n.replace(X,'')])ok++});return {tot,ok}}
 function renderTodo(){
  const k=step||autoStep();
  $('#stepper').innerHTML=S.map(s=>`<button class="${s.k===k?'sel':''} ${s.k===autoStep()?'cur':''}" data-s="${s.k}">${s.t}<small>${s.s}</small></button>`).join('');
  $('#stepNote').textContent=step&&step!==autoStep()?'직접 고른 단계를 보고 있습니다.':'오늘 날짜로 단계를 골랐습니다. 다른 단계도 눌러 미리 볼 수 있습니다.';
  const ps=P.filter(p=>sel.includes(p.id));
- if(!ps.length){$('#todoLead').textContent='';$('#cards').innerHTML='<div class="empty">등록된 프로그램이 없습니다. 센터에 문의해 주세요.</div>';return}
+ if(!ps.length){$('#ptabs').innerHTML='';$('#todoLead').textContent='';$('#cards').innerHTML='<div class="empty">등록된 프로그램이 없습니다. 센터에 문의해 주세요.</div>';return}
+ if(!ps.some(p=>p.id===curP))curP=ps[0].id;
+ $('#ptabs').innerHTML=ps.length>1?ps.map(p=>{const c=docCount(p,k);return `<button type="button" role="tab" aria-selected="${p.id===curP}" class="${p.id===curP?'on':''}" data-pt="${p.id}">${SN[p.id]||p.n}<small>${c.ok}/${c.tot}</small></button>`}).join(''):'';
+ const p=ps.find(x=>x.id===curP),{T,D}=tasks(p,k);
  let tot=0,ok=0;
- $('#cards').innerHTML=ps.map(p=>{
-  const {T,D}=tasks(p,k);
-  const docs=D.map(([n,s])=>{const chk=n.endsWith(X),nm=n.replace(X,''),id=p.id+':'+k+':'+nm,o=!!done[id];tot++;if(o)ok++;
-   return `<button class="${o?'ok':''}" data-d="${id}" aria-pressed="${o}"><span class="bx">${o?'✓':''}</span><span><span class="t">${nm}</span>${chk?'<span class="chk">센터 확인</span>':''}${s?`<small>${s}</small>`:''}</span></button>`}).join('');
-  return `<article class="pc"><div class="hd"><span class="tag">${p.c}</span><h3>${p.n}</h3>
-   <div class="facts"><div><b>${p.max}</b>${p.pay==='joint'?'지원 규모':'지원 규모(부가세 포함)'}</div><div><b>${p.pay==='joint'?'해당 없음':'지원금의 10% 이상'}</b>자부담</div><div><b>${PAY[p.pay]}</b>지급 방식</div></div></div>
-   <div class="bd"><h4>지금 할 일</h4><ul class="todo">${T.map(t=>`<li>${t}</li>`).join('')}</ul>
-   <h4>챙길 서류</h4><div class="cl">${docs||'<span class="tag">이 단계에 제출할 서류는 없습니다</span>'}</div>
-   ${p.rules.length?`<div class="warn"><b>꼭 지킬 것</b><br>${p.rules.join('<br>')}</div>`:''}
-   <details class="more"><summary>프로그램 상세</summary><p style="font-size:15px;margin:6px 0"><b>대상</b> ${p.who}<br><b>지원 항목</b> ${p.items.join(', ')}<br><b>선정 규모</b> ${p.slot}<br><b>결과물</b> ${p.out.join(', ')}</p></details>
-   </div></article>`}).join('');
- $('#todoLead').textContent=`이 단계 서류 ${tot}개 중 ${ok}개 준비 완료`;
+ const docs=D.map(([n,s])=>{const chk=n.endsWith(X),nm=n.replace(X,''),id=p.id+':'+k+':'+nm,o=!!done[id];tot++;if(o)ok++;
+  return `<button type="button" class="${o?'ok':''}${nm.length>9?' c2':''}" data-d="${esc(id)}" aria-pressed="${o}"><span class="bx">${o?'✓':''}</span><span class="tx"><span class="t">${nm}</span>${s||chk?`<small>${chk?'센터 확인 · ':''}${s}</small>`:''}</span></button>`}).join('');
+ $('#cards').innerHTML=`<article class="pc"><div class="hd"><span class="tag">${p.c}</span><h3>${p.n}</h3>
+  <div class="facts"><div><b>${p.max}</b>${p.pay==='joint'?'지원 규모':'지원 규모(부가세 포함)'}</div><div><b>${p.pay==='joint'?'해당 없음':'지원금의 10% 이상'}</b>자부담</div><div><b>${PAY[p.pay]}</b>지급 방식</div></div></div>
+  <div class="bd">${D.length?`<div class="h4r"><h4>챙길 서류</h4><span class="cnt">${ok}/${tot} 준비</span></div><div class="pbar"><i style="width:${tot?Math.round(ok/tot*100):0}%"></i></div><div class="cg">${docs}</div>`:'<h4>챙길 서류</h4><span class="tag">이 단계에 제출할 서류는 없습니다</span>'}
+  ${k==='run'&&p.pay!=='joint'?EX:''}
+  <h4>지금 할 일</h4><ul class="todo sm">${T.map(t=>`<li>${t}</li>`).join('')}</ul>
+  ${p.rules.length?`<details class="more"><summary>꼭 지킬 것</summary><div class="warn">${p.rules.join('<br>')}</div></details>`:''}
+  <details class="more"><summary>프로그램 상세</summary><p style="font-size:15px;margin:6px 0"><b>대상</b> ${p.who}<br><b>지원 항목</b> ${p.items.join(', ')}<br><b>선정 규모</b> ${p.slot}<br><b>결과물</b> ${p.out.join(', ')}</p></details>
+  </div></article>`;
+ $('#todoLead').textContent=ps.length>1?'프로그램을 골라 단계별 할 일과 서류를 확인하세요.':'';
 }
 
+const nkey=x=>String(x.d)+'|'+String(x.t);
+function setDot(v,on){const a=document.querySelector('nav a[data-v='+v+']');if(!a)return;if(on&&!a.querySelector('.dot'))a.insertAdjacentHTML('beforeend','<span class="dot"></span>');if(!on)a.querySelector('.dot')?.remove()}
 function renderNotice(){
  const n=[...NOTICES].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||String(b.d).localeCompare(String(a.d)));
  $('#nlist').innerHTML=n.length?n.map(x=>`<div class="nt ${x.pin?'pin':''}"><div class="d">${esc(String(x.d).replaceAll('-','.'))}${x.pin?' · 고정':''}${x.target&&String(x.target).trim()!=='전체'?' · '+esc(x.target):''}</div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p></div>`).join(''):'<div class="empty">아직 공지가 없습니다.</div>';
  $('#contact').innerHTML=`<b>${CONTACT.name}</b><p>${CONTACT.org}${CONTACT.tel?'<br>전화 '+CONTACT.tel:''}${CONTACT.mail?'<br>메일 '+CONTACT.mail:''}<br>서류 양식과 세부 기준은 담당자 안내를 따릅니다.</p>`;
- const seen=ls.get('gb_seen','');const dot=document.querySelector('nav a[data-v=notice]');
- const latest=NOTICES.map(x=>String(x.d)).sort().pop()||'';
- if(latest>seen&&!dot.querySelector('.dot'))dot.insertAdjacentHTML('beforeend','<span class="dot"></span>');
- if(!(latest>seen))dot.querySelector('.dot')?.remove();
+ let seen=ls.get('gb_seenn',null);
+ if(!Array.isArray(seen)){seen=NOTICES.filter(x=>String(x.d)<=String(ls.get('gb_seen',''))).map(nkey);ls.set('gb_seenn',seen)}
+ setDot('notice',NOTICES.some(x=>!seen.includes(nkey(x))));
+}
+const akey=a=>a.id+'|'+a.ad;
+function renderAsk(){
+ const ps=P.filter(p=>sel.includes(p.id)),had=$('#ak-p').options.length,cur=$('#ak-p').value;
+ $('#ak-p').innerHTML=ps.map(p=>`<option value="${p.id}">${p.n}</option>`).join('')+'<option value="">기타·공통</option>';
+ if(had&&[...$('#ak-p').options].some(o=>o.value===cur))$('#ak-p').value=cur;
+ try{const m=JSON.parse(localStorage.getItem('gb_me')||'{}');if(m.ct&&!$('#ak-c').value)$('#ak-c').value=m.ct}catch(e){}
+ $('#aklist').innerHTML=ASKS.length?ASKS.map(a=>`<div class="ak"><div class="d"><span>${esc(String(a.d).replaceAll('-','.'))}</span>${a.prog?`<span>· ${esc(a.prog)}</span>`:''}<span class="st ${a.a?'done':''}">${a.a?'답변완료':'답변 대기'}</span></div><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p>${a.a?`<div class="ans"><b>센터 답변</b><p>${esc(a.a)}</p><small>${esc(String(a.ad).replaceAll('-','.'))}</small></div>`:''}</div>`).join(''):'<div class="empty">아직 보낸 문의가 없습니다.</div>';
+ const seen=ls.get('gb_seena',[]);
+ setDot('ask',ASKS.some(a=>a.a&&!seen.includes(akey(a))));
+}
+async function sendAsk(f){
+ const btn=f.querySelector('.go'),prog=$('#ak-p').value,title=$('#ak-t').value.trim(),body=$('#ak-b').value.trim(),contact=$('#ak-c').value.trim();
+ if(!title||!body)return;
+ if(contact)ls.set('gb_me',{ct:contact});
+ btn.disabled=true;btn.textContent='보내는 중...';
+ try{
+  const r=await api({action:'ask',biz:auth.biz,code:auth.code,prog,title,body,contact});
+  if(!r.ok)throw new Error(r.error||'접수 실패');
+  $('#ak-t').value='';$('#ak-b').value='';
+  toast('접수됐어요. 담당자가 확인 후 답변드립니다.');
+  await refresh();
+ }catch(e){toast(e.message&&!/fetch/i.test(e.message)?e.message:'보내지 못했어요. 인터넷 연결을 확인해 주세요.')}
+ finally{btn.disabled=false;btn.textContent='센터에 보내기'}
 }
 
 const CO=[["다오넥스", "영덕", "성게알"], ["왕돌초영어조합법인", "울진", "젓갈류"], ["명승수산 (현 동영수산)", "울진", "전복, 성게"], ["대호수산㈜", "영덕", "붉은대게살"], ["대후기업㈜", "울진", "붉은대게살"], ["㈜덕운수산", "울진", "붉은대게살"], ["삼홍실업㈜", "울진", "붉은대게가공품"], ["㈜미식수산", "울진", "붉은대게살"], ["주신수산식품 주식회사", "울진", "붉은대게살"], ["㈜목양에프원", "울진", "붉은대게살"], ["대정수산 주식회사", "울진", "붉은대게살"], ["㈜세웅수산", "영덕", "붉은대게"], ["영덕식품㈜", "영덕", "붉은대게가공품"], ["㈜더동쪽바다가는길", "영덕", "붉은대게어간장, 백간장"], ["영덕밥식해", "영덕", "젓갈류"], ["영덕대게빵", "영덕", "대게빵"], ["영덕농수산 영어농조합법인", "영덕", "게딱지장, 게간장"], ["영어조합법인 정원에프앤에프", "포항", "과메기, 골뱅이숙회"], ["㈜보성무역", "포항", "해수산물 (과메기, 성게)"], ["아무르콜라겐㈜", "포항", "콜라겐 스파너리싱크림"], ["국민농수산영농조합법인", "포항", "수산물가공품"], ["호수목장", "영주", "요거트"], ["농업회사법인주식회사 해그린", "문경", "명태포"], ["㈜한미래식품", "상주", "조미김"], ["새재마루", "문경", "식품, 화장품"], ["안동민물협동조합", "안동", "민물고기곰탕"], ["YMF", "안동", "액젓, 조미액젓"], ["㈜안동간고등어", "안동", "안동간고등어"], ["이드 코리아", "영주", ""], ["더밥", "경산", "떡볶이, 분말소스"], ["㈜보현", "경산", "조미김, 김자반"], ["㈜자두푸드시스템", "영천", "김자반, 조미김, 수산 가공품"], ["㈜펭귄", "김천", "김,건어물, 건어물스낵"], ["㈜우성월드", "영천", "건어류"], ["허브F&C", "울진", "비누,화장품, 방향제"], ["손가원젓갈", "경주", "젓갈류"], ["태영수산", "포항", "개복치수육, 가자미식혜, 개복치장조림"], ["울진참식품", "울진", ""], ["왕비천하늘", "울진", "조청"], ["울진토염영어조합법인", "울진", "소금(전통소금) 양치소금"], ["(유)야생초", "울진", "저염김치"], ["(주)유리안", "울진", "더치커피"], ["남양푸드", "포항", "손질통오징어, 손질가자미"], ["㈜포항해양시스템연구소", "포항", "어업 도구"], ["매일푸드", "경산", "조미김"], ["금박", "경산", "경산삼성현찹쌀빵,해물파이, 바로굽빵"], ["농업회사법인㈜이비채", "영천", "삼 음료"], ["디유푸드㈜", "울진", "볶음밥"], ["농업회사법인(주)다모", "의성", "김치"], ["(주)약선푸드 농업회사법인", "안동", "약선죽 (참마전복죽 외6종)"], ["㈜셀드로우", "경산", "항노화 및 항탈모 기능성 화장품, 뷰티 디바이스"], ["해담수산협동조합", "칠곡", "코다리, 대패오징어"], ["㈜허니스트", "경산", "화장품, 화장품원료"], ["㈜빙블루", "경산", "조미김"], ["성진홀푸드", "영덕", "영덕대게다시팩"], ["농업회사법인 문경미소㈜", "문경", "조미김"], ["㈜니껴바이오 농업회사법인", "안동", "낫또, 청국장"], ["대게김", "울진", "대게김"], ["은성F&B", "울진", "붉은대게딱지장, 대게앤칩"], ["㈜아리바이오", "울진", "미네락300"], ["㈜코리아세라믹 인터내셔널", "울진", "스피리루나"], ["포항바다수산", "포항", "해삼엑기스, 멍게젓갈"], ["㈜한얼물산", "포항", "오징어 및 기타수산가공품"], ["홍일식품", "영덕", "홍게맛장소스"], ["오동통상사", "경주", "오징어 및 수산물"], ["부강수산", "포항", "고등어 및 수산물"], ["주식회사 해피트리", "포항", "화장품"], ["주식회사 거창수산", "포항", "오징어 및 수산가공품"], ["나노테크놀러지", "울진", "나노버블수 생성장치"], ["(주)엠에이바이오", "울진", "스피루리나"], ["㈜다모아에프엔씨", "포항", "수산물고차 가공품"], ["금아상공", "포항", "수산물가공"], ["에프앤에프", "예천", "식품, 식품첨가물"], ["양포어장", "포항", "동해손질가자미, 반건조오징어, 손질아귀"], ["어업회사법인 창바우마을㈜", "포항", "미역"], ["농업회사법인 대본㈜", "경산", "전통차, 티백차, 볶음차"], ["오손도손", "상주", "곡류가공품"], ["㈜블레스드", "경산", "온열크림(예정)"], ["엑스코어마린", "울진", "오징어 자동 어획기"], ["농업회사법인㈜그린벨트의친구들", "칠곡", "조미김,버섯가공품"], ["㈜와이피씨푸드", "포항", "가자미, 과메기, 오징어"], ["우진로컬센터영어조합인", "울진", "해삼분말, 홍해마캡슐, 해삼 엑기스"], ["농업회사법인 ㈜시그널케어", "청도", "댕츄롸잇(반려견간식)"], ["엠에스글로벌", "경산", "화장품"], ["홍익농수산", "울진", "홍게간장게장"], ["천연식품", "경주", "멸치액젓, 갈치액젓"], ["도화식품", "경주", "해초멸치액젓소스(액젓)"], ["농부의바다", "울진", "키토멍, 키토츄"], ["세동푸드", "구미", "약선만능해물장"], ["㈜현담", "영덕", "현담소곰"], ["씨트리", "포항", "붉은대게살,과메기,생성게알,성게젓"], ["㈜제이더블유푸드", "구미", "약선 만능소스를 품은 수산물"], ["주식회사 아진", "영덕", "해각포 외"], ["어업회사법인 해선생 주식회사", "포항", "오징어, 과메기"], ["주식회사 에이치엔노바텍", "경산", "대체육류"], ["엘앤씨웍스", "포항", "수산물간편식"], ["어업회사법인 오바다푸드팩토리㈜", "영덕", "오징어"], ["농업회사법인㈜에코엠", "청도", "견(犬)줄만해(海)(반려견간식)"], ["어업회사법인 수평수산주식회사", "포항", "손질오징어, 손질가자미 등"], ["태양수산식품", "경주", "해파리"], ["베풀장어 어업회사법인", "예천", "국내산 민물장어"], ["청춘수산", "울진", "수산물 도매 및 유통"], ["구룡수산영업조합법인", "포항", "손질통오징어, 손질가자미, 포항구룡포과메기"], ["푸드리푸드", "구미", "가시제거 고등어"], ["경북친환경영농조합법인", "군위", "수산물밀키트,친환경 농산물 밀키트"], ["아이언박스", "포항", "수중글라이더,모바일랩,모듈러유닛"], ["㈜해담", "경산", "건강식품"], ["디플러스", "울진", "애견사료"], ["햇살바다(주)", "포항", "수산가공식품"], ["주식회사 신선푸드", "포항", "간편식, 축산물가공"], ["라사", "경산", "바디워시, 버블배쓰, 리커버리젤"], ["세왕식품", "울진", "홍게가공품"], ["이노프레시", "포항", "건어가공품, 수산가공품"], ["아리바이오", "울진", "미네락"], ["미리로컬푸드", "경산", "간장, 양념민물장어"], ["프레시딜라이트", "포항", "조미김"], ["오성푸드㈜어업회사법인", "영덕", "반건조오징어"], ["바다36", "포항", "바다포차 통낙지볶음 (외, hmr제품/냉동어류)"], ["네오허브", "경산", "화장품, 천연화장품원료"], ["농업회사법인㈜코리아식품", "영천", "축산가공품, 가정간편식HMR"], ["농수산푸드㈜", "영덕", "반건조 오징어, 홍삼오징어, 코다리"], ["대정푸드", "포항", "붉은대게살(냉장,냉동)"], ["㈜미트코리아", "영천", "hmr, 소스"], ["하킴코스메틱", "경산", "화장품"], ["대양수산", "영덕", "온미랑 반건조 오징어"], ["우영해양산업㈜", "울진", "해수담수화설비,수산물회전건조기"], ["미다 주식회사", "성주", "오꾸포, 바비큐 갈비, 오징어"], ["바산F&B", "울진", "대게 크래미"], ["서안F&B", "울진", "게살 소시지"], ["청해들", "울진", "대게전병"], ["농업회사법인㈜다소니", "경산", "감태발효 효소, 흑도라지청"], ["더큰수산", "영덕", "스팀팩 고등어"], ["어업회사법인 바다주시게 주식회사", "포항", "대게, 홍게"], ["한국수산기술연구원㈜", "영주", "육상 스마트 새우양식 시스템 피클"], ["어업회사법인 주식회사 풍요로운 바다", "울진", "홍게, 골뱅이, 반건조가자미, 임연수"], ["진아에프앤씨", "경주", "멸치액젓, 훈제액젓"], ["농업회사법인 한국농산합자회사", "울진", "기능성 콜라겐젤리류 및 잼류"], ["㈜올투스", "성주", "톳 분말을 함유한 HMR식품"], ["농업회사법인 혜성㈜", "울진", "스낵누룽지"], ["㈜하이청 팜 농업회사법인", "포항", "돌미역 스테이크"], ["부경수산", "경주", "수산물 가공, 유통"], ["화락cosmetic", "경산", "화장품"], ["더블리", "영천", "화장품"], ["하빈수산", "칠곡", "새우"], ["리엔바이오", "울진", "라벤더 미용제품"], ["㈜미담장", "경산", "두피케어화장품"], ["㈜후아", "영덕", "AI기반 스마트 마리나 매핑 및 예약시스템"], ["모소행 주식회사", "경산", "화장품"], ["농업회사법인㈜하비랑", "영천", "소스, 가정간편식"], ["더신나영", "경주", "참가자미회"], ["비케이바이오푸드㈜", "경산", "전통장류"], ["㈜와이에이치라이프", "경산", "발가락 교정기 외"], ["주식회사경주전통식품엄마바다", "경주", "멸치액젓"], ["동광수산", "포항", "반건조오징어, 각종수산물"], ["버단시", "경산", "화장품"], ["㈜씨플러스", "포항", "반건조노가리, 오징어, 2차가공"], ["라이플로우㈜", "청송", "밀키트"], ["주식회사 바이오텍", "경산", "보조사료"], ["주식회사 제이에이치수산", "포항", "대방어"], ["구사에프앤비", "경산", "간편식"], ["엉클오징어", "영덕", "오징어, 참가자미, 물가자미"], ["동운상사", "영덕", "통조림"], ["법계수산", "포항", "반건조오징어"], ["하이비오", "칠곡", "반려동물 사료"], ["주식회사 에스팩토리", "경산", "소스류, 식료품"], ["한라식품", "상주", "참치액"], ["단미정농업회사법인㈜", "경산", "hmr"], ["블루인그린", "경산", "기능성 토양재"], ["농업회사법인㈜와이케이푸드", "경산", "도라지청"], ["㈜코끼리푸드", "칠곡", "어묵"], ["팔도수산", "영덕", "오징어, 가자미"], ["주식회사 낭만연구소", "구미", "쭈꾸미"], ["㈜안동맛자반", "안동", "간고등어"], ["한성식품", "영덕", "오징어실채, 조미오징어"], ["천용", "울진", "해품게살어묵핫바"], ["㈜울진바다소리", "울진", "문어, 울진대게, 가자미, 홍새우 등"], ["주식회사 더한줌", "경산", "바삭황태깡 견과임당"], ["오키드컴퍼니", "경산", "시즈닝솔트"], ["웰빙바이오", "의성", "건강식품"], ["주식회사 메디웨이코리아", "경산", "화장품"], ["해밀", "울진", "붉은대게장"], ["제이푸드", "경산", "육수한포"], ["일로", "안동", "장어캔"], ["도아2023", "울진", "자숙문어 및 수산물 밀키트"], ["청연그린 주식회사", "경산", "sea memory크림, 키트"], ["베풀f&b", "", ""], ["하이에프앤비", "울진", "대게라면, 붉은대게장"], ["의성마늘황토메기영어조합법인", "의성", "황토메기 매운탕"], ["㈜아나푸드", "칠곡", "주꾸미볶음"], ["소프엔티", "경산", "나노섬유 멤브레인"], ["주식회사 태극사계", "경산", "해양소재 화장품"], ["메트리움", "경산", "수중 통신장치"], ["㈜천년식향", "경주", "참치형 단백질"]];
@@ -526,21 +646,23 @@ function show(v){
  if(!auth){document.body.classList.add('out');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-login'));$('#lg-demo').hidden=!DEMO;return}
  document.body.classList.remove('out');
  if(v==='cal')v='lib';
- if(!['todo','pick','net','lib','notice'].includes(v))v='todo';
+ if(!['todo','pick','net','lib','notice','ask'].includes(v))v='todo';
  document.body.classList.toggle('sub',!['todo','pick'].includes(v));
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- if(v==='notice'){ls.set('gb_seen',NOTICES.map(x=>String(x.d)).sort().pop()||'');document.querySelector('nav a[data-v=notice] .dot')?.remove()}
+ if(v==='notice'){ls.set('gb_seenn',NOTICES.map(nkey));setDot('notice',false)}
+ if(v==='ask'){ls.set('gb_seena',ASKS.filter(a=>a.a).map(akey));setDot('ask',false)}
  scrollTo(0,0);
 }
 function route(){
  const h=location.hash.slice(1);
+ if(/^p-/.test(h)){curP=h.slice(2);renderTodo()}
  show(/^p-/.test(h)?'todo':h);
 }
 function renderWho(){
  $('#who').innerHTML=COMPANY?`<span>${esc(COMPANY.name)}</span><button type="button" id="logout">로그아웃</button>`:'경북 해양수산 창업투자지원센터';
 }
-function renderAll(){renderWho();renderNow();renderPick();renderTodo();renderNotice();renderCal();renderNet()}
+function renderAll(){renderWho();renderNow();renderPick();renderTodo();renderNotice();renderAsk();renderCal();renderNet()}
 async function refresh(){
  try{
   const d=await api({action:'data',biz:auth.biz,code:auth.code});
@@ -576,10 +698,11 @@ document.addEventListener('click',e=>{
  else if(b.dataset.rg){rg=rg===b.dataset.rg?'':b.dataset.rg;renderNet()}
  else if(b.id==='goBtn'||b.dataset.go){location.hash=b.dataset.go||'todo'}
  else if(b.dataset.s){step=b.dataset.s===autoStep()?null:b.dataset.s;renderTodo();renderNow()}
+ else if(b.dataset.pt){curP=b.dataset.pt;ls.set('gb_curp',curP);renderTodo();$('#ptabs').scrollIntoView({block:'nearest'})}
  else if(b.dataset.d){const id=b.dataset.d;done[id]=!done[id];if(!done[id])delete done[id];ls.set('gb_done',done);renderTodo()}
 });
 addEventListener('hashchange',route);
-addEventListener('submit',e=>{if(e.target.id==='reqf'){e.preventDefault();sendReq(e.target)}else if(e.target.id==='loginf'){e.preventDefault();login(e.target)}});
+addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault();sendAsk(e.target)}else if(e.target.id==='reqf'){e.preventDefault();sendReq(e.target)}else if(e.target.id==='loginf'){e.preventDefault();login(e.target)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
 if(auth&&D0&&D0.ok){apply(D0);renderAll();route();refresh()}
 else if(auth){renderAll();route();refresh()}
