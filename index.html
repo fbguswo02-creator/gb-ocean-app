@@ -82,14 +82,14 @@ body.out nav.tabs,body.out header{display:none}
 <main class="wrap">
 <section class="view" id="v-login">
   <h2>경북 해양수산 창업투자지원사업<br>사업길라잡이</h2>
-  <p class="lead">협약 때 받은 접속코드로 로그인하세요. 한 번 로그인하면 이 휴대폰에서는 다시 입력하지 않아도 됩니다.</p>
+  <p class="lead">협약 때 받은 접속코드로 로그인하세요. 사업자등록번호가 없는 예비창업자는 대표자 성함을 넣으면 됩니다. 한 번 로그인하면 이 휴대폰에서는 다시 입력하지 않아도 됩니다.</p>
   <form id="loginf">
-    <label>사업자등록번호<input id="lg-biz" inputmode="numeric" autocomplete="off" placeholder="숫자 10자리" maxlength="12" required></label>
+    <label>사업자등록번호 또는 대표자명<input id="lg-biz" autocomplete="off" placeholder="숫자 10자리 · 예비창업자는 대표자 성함" maxlength="20" required></label>
     <label>접속코드<input id="lg-code" inputmode="numeric" autocomplete="off" placeholder="센터에서 받은 6자리" maxlength="12" required></label>
     <p class="err" id="lg-err" role="alert"></p>
     <button class="go" type="submit" id="lg-btn">로그인</button>
   </form>
-  <p class="demo" id="lg-demo" hidden>미리보기 모드입니다. 아무 사업자번호 10자리와 접속코드 <b>000000</b>으로 들어가 볼 수 있어요.</p>
+  <p class="demo" id="lg-demo" hidden>미리보기 모드입니다. 아무 사업자번호나 이름과 접속코드 <b>000000</b>으로 들어가 볼 수 있어요.</p>
 </section>
 
 
@@ -399,7 +399,7 @@ let NOTICES=[],FILES=[],ROOMS={},COMPANY=null;
 const DEMO=!API_URL;
 function mock(body){
  if(body.action==='data'){
-  if(String(body.code).trim()!=='000000'||String(body.biz).replace(/\D/g,'').length!==10)return {ok:false,error:'사업자등록번호 또는 접속코드가 맞지 않습니다.'};
+  if(String(body.code).trim()!=='000000'||!String(body.biz).trim())return {ok:false,error:'사업자등록번호(또는 대표자명) 또는 접속코드가 맞지 않습니다.'};
   return {ok:true,company:{name:'미리보기 기업',biz:String(body.biz).replace(/\D/g,''),programs:['buildup','mktup']},
    notices:[{d:'2026-12-23',target:'전체',t:'미리보기 공지(전체 대상)',b:'실제 공지는 구글 시트 "공지" 탭에 쓰면 여기에 나옵니다.',pin:true},{d:'2026-12-23',target:'빌드업',t:'미리보기 공지(빌드업 대상)',b:'대상을 빌드업으로 적은 공지는 빌드업 기업에게만 보입니다.',pin:false}],
    files:[],rooms:{}};
@@ -543,9 +543,11 @@ async function refresh(){
 }
 function logout(){auth=null;COMPANY=null;try{localStorage.removeItem('gb_auth');localStorage.removeItem('gb_data')}catch(e){}renderWho();show()}
 async function login(f){
- const biz=$('#lg-biz').value.replace(/\D/g,''),code=$('#lg-code').value.trim(),btn=$('#lg-btn');
+ const raw=$('#lg-biz').value.trim(),code=$('#lg-code').value.trim(),btn=$('#lg-btn');
+ const isBiz=/^[\d\s-]+$/.test(raw),biz=isBiz?raw.replace(/\D/g,''):raw.replace(/\s/g,'');
  $('#lg-err').textContent='';
- if(biz.length!==10){$('#lg-err').textContent='사업자등록번호 10자리를 입력해 주세요.';return}
+ if(!biz){$('#lg-err').textContent='사업자등록번호 또는 대표자명을 입력해 주세요.';return}
+ if(isBiz&&biz.length!==10){$('#lg-err').textContent='사업자등록번호는 숫자 10자리입니다. 예비창업자는 대표자 성함을 넣어 주세요.';return}
  btn.disabled=true;btn.textContent='확인 중...';
  try{
   const d=await api({action:'data',biz,code});
