@@ -21,7 +21,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .top{background:var(--sea);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));position:sticky;top:0;z-index:4}
 .top img{width:32px;height:32px;border-radius:8px;background:#fff}
 .top h1{font-size:17px;margin:0;flex:1}
-.top h1 small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.top h1 small{display:block;font-size:12px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{min-width:0}
 .top button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:5px 12px;min-height:36px;font-size:13px}
 main{max-width:760px;margin:0 auto;padding:16px}
 h2{font-size:21px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
@@ -29,7 +30,8 @@ h2{font-size:21px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
 .login{max-width:380px;margin:40px auto;display:grid;gap:12px}
 .login h2{display:block}
 label{display:grid;gap:4px;font-size:14px;font-weight:600}
-input[type=text],input[type=password],textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+[hidden]{display:none!important}
+input[type=text],input[type=password],input[type=email],input[type=search],textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .go{background:var(--sea);color:#fff;border:0;border-radius:12px;min-height:48px;font-weight:700;font-size:16px;width:100%;cursor:pointer}
 .go:disabled{opacity:.6}
 .sub2{background:var(--bg);color:var(--sea2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer}
@@ -72,6 +74,45 @@ body.out nav,body.out .top button{display:none}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0c1e2c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+nav{grid-template-columns:repeat(5,1fr)!important}
+nav a{font-size:12px!important}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.bar input{flex:1;min-width:0}
+.add{background:var(--acc);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.fchips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:34px;padding:0 12px;font-size:13.5px;cursor:pointer}
+.fchips button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.co{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:var(--bg);width:100%;text-align:left}
+.co.off{opacity:.55}
+.co b{font-size:15.5px}
+.co small{color:var(--mute);font-size:12.5px;grid-column:1}
+.co .cd{grid-row:1/3;grid-column:2;text-align:right;font:700 17px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--sea2)}
+.co .cd span{display:block;font:500 11px Pretendard,sans-serif;color:var(--mute)}
+.co .pg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.co .pg i{font-style:normal;font-size:11.5px;background:var(--card);border-radius:99px;padding:1px 8px;color:var(--ink)}
+.cnt{font-size:13px;color:var(--mute);margin:0 0 8px}
+.sec{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.sec h3{margin:0 0 4px;font-size:17px}
+.rm{display:grid;grid-template-columns:96px 1fr auto;gap:6px;align-items:center;margin-top:8px}
+.rm b{font-size:14px}
+.rm input{min-width:0;font-size:14px!important;padding:8px 10px!important}
+.li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.li:first-of-type{border-top:0}
+.li div{min-width:0}
+.li small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 12px;font-size:19px}
+.sheet form{display:grid;gap:12px}
+.seg2{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 label{flex:1;display:block;font-weight:600}
+.seg2 input{position:absolute;opacity:0}
+.seg2 span{display:block;text-align:center;padding:10px;cursor:pointer}
+.seg2 input:checked+span{background:var(--sea);color:#fff}
+.codebox{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.codebox b{display:block;font:800 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;color:var(--sea2)}
+.danger{color:#d33!important;border-color:light-dark(#f3c4c4,#5a2323)!important}
 </style>
 </head>
 <body class="out">
@@ -116,11 +157,37 @@ body.out nav,body.out .top button{display:none}
   <h2 style="font-size:17px">올린 공지</h2>
   <div id="nlist"></div>
 </section>
+<section class="view" id="v-co">
+  <h2>기업 관리</h2>
+  <p class="hint">여기서 등록·수정하면 구글 시트와 기업 앱에 바로 반영됩니다. 접속코드는 등록할 때 자동으로 만들어져요.</p>
+  <div class="bar"><input type="search" id="co-q" placeholder="기업명·사업자번호·대표자명 검색" aria-label="기업 검색"><button type="button" class="add" data-co-new>+ 기업 추가</button></div>
+  <div class="fchips" id="co-f"></div>
+  <p class="cnt" id="co-n"></p>
+  <div id="colist"></div>
+</section>
+
+<section class="view" id="v-set">
+  <h2>설정</h2>
+  <div class="sec"><h3>단톡방 링크</h3><p class="hint" style="margin:0">카카오톡에서 오픈채팅방을 만든 뒤 링크를 붙여 넣으세요. 해당 프로그램 기업 앱에 입장 버튼이 생깁니다.</p><div id="rooms"></div></div>
+  <div class="sec"><h3>자료실</h3><p class="hint" style="margin:0 0 6px">구글 드라이브 등에 올린 파일의 공유 링크를 등록합니다.</p><div id="files"></div>
+    <form id="ff" style="display:grid;gap:8px;margin-top:10px">
+      <div class="chips" id="ff-tg"></div>
+      <input type="text" id="ff-t" placeholder="자료 이름 (예: 결과보고서 양식)" maxlength="100" required aria-label="자료 이름">
+      <input type="text" id="ff-u" placeholder="https:// 링크" maxlength="500" required inputmode="url" aria-label="자료 링크">
+      <button class="sub2" type="submit">자료 추가</button>
+    </form></div>
+  <div class="sec"><h3>관리자 계정</h3><p class="hint" style="margin:0 0 6px">담당자마다 계정을 하나씩 만드세요. 메일 주소로 애로사항·연결요청 알림이 갑니다.</p><div id="admins"></div>
+    <button type="button" class="sub2" data-ad-new style="margin-top:10px;width:100%">+ 관리자 추가</button></div>
+</section>
 </main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in" id="sheet-in"></div></div>
 <nav id="tabs">
   <a href="#ask" data-v="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>애로사항</a>
   <a href="#req" data-v="req"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg>연결요청</a>
   <a href="#notice" data-v="notice"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>공지</a>
+  <a href="#co" data-v="co"><svg viewBox="0 0 24 24"><path d="M3 21V7l6-4 6 4v14"/><path d="M15 11h6v10"/><path d="M7 10h4M7 14h4M7 18h4"/></svg>기업</a>
+  <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -136,7 +203,11 @@ let auth=ls.get('gb_admin',null),D={asks:[],reqs:[],notices:[],progs:[]},af='wai
 let M={asks:[{id:3,d:'2026-12-23',c:'가나수산',prog:'빌드업',t:'비교견적서 날짜 질문',b:'비교견적서도 견적서와 같은 날짜여야 하나요?',ct:'김대리 010-0000-0000',a:'',by:'',ad:'',st:'접수'},{id:2,d:'2026-12-21',c:'다라식품',prog:'마케팅고도화',t:'패키지 변경',b:'패키지를 바꿀 수 있나요?',ct:'',a:'변경 신청서를 내 주세요.',by:'류현재',ad:'2026-12-22',st:'답변완료'}],
  reqs:[{id:2,d:'2026-12-22',c:'가나수산',ct:'010-0000-0000',to:'마바푸드',ty:'원료 공급·구매',b:'부산물 구매 희망',st:'접수'}],
  notices:[{id:2,d:'2026-12-20',target:'전체',t:'협약 안내',b:'협약 서류를 준비해 주세요.',pin:true,mailed:''}],
- progs:['빌드업','IR데모데이','예비스타','시장확대형','마케팅고도화','유통활성화','국내전시','해외전시','수출상담회','품질인증','역량교육','서울푸드','부산수산엑스포'],companies:12};
+ progs:['빌드업','IR데모데이','예비스타','시장확대형','마케팅고도화','유통활성화','국내전시','해외전시','수출상담회','품질인증','역량교육','서울푸드','부산수산엑스포'],companies:3,myid:'demo',
+ clist:[{row:2,key:'1234567890',biz:'1234567890',name:'가나수산',code:'482913',progs:['빌드업','마케팅고도화'],mail:'a@x.com',use:true,last:'2026-12-23',rep:''},{row:3,key:'2345678901',biz:'2345678901',name:'다라식품',code:'173645',progs:['국내전시','서울푸드'],mail:'',use:true,last:'',rep:''},{row:4,key:'예비:홍길동',biz:'',name:'',code:'902341',progs:['예비스타'],mail:'',use:true,last:'',rep:'홍길동'}],
+ admins:[{row:2,id:'demo',name:'류현재',mail:'ryu@x.com',use:true,last:'2026-12-24'},{row:3,id:'kim',name:'김담당',mail:'kim@x.com',use:true,last:''}],
+ files:[{row:2,target:'전체',t:'결과보고서 양식',url:'https://drive.google.com/x'}],
+ rooms:['빌드업','IR데모데이','예비스타','시장확대형','마케팅고도화','유통활성화','국내전시','해외전시','수출상담회','품질인증','역량교육','서울푸드','부산수산엑스포'].map(p=>({prog:p,url:p==='빌드업'?'https://open.kakao.com/o/demo':''}))};
 function mock(b){
  if(b.id!=='demo'||b.pw!=='0000')return {ok:false,error:'아이디 또는 비밀번호가 맞지 않습니다.'};
  const now=new Date().toISOString().slice(0,10);
@@ -145,6 +216,17 @@ function mock(b){
  if(b.action==='admin_request_status'){M.reqs.find(x=>x.id===b.row).st=b.st;return {ok:true}}
  if(b.action==='admin_notice'){M.notices.unshift({id:M.notices.length+9,d:now,target:b.target,t:b.t,b:b.b,pin:!!b.pin,mailed:b.mail?now:''});return {ok:true,sent:b.mail?3:0}}
  if(b.action==='admin_notice_delete'){M.notices=M.notices.filter(x=>x.id!==b.row);return {ok:true}}
+ const code=()=>String(100000+Math.floor(Math.random()*900000));
+ if(b.action==='admin_c_save'){const c=b.c,biz=String(c.biz||'').replace(/\D/g,''),key=biz||'예비:'+String(c.rep).replace(/\s/g,'');if(M.clist.some(x=>x.key===key&&x.row!==+c.row))return {ok:false,error:'이미 등록된 기업입니다.'};
+  if(c.row){const x=M.clist.find(x=>x.row===+c.row);Object.assign(x,{key,biz,rep:biz?'':c.rep,name:c.name,progs:c.progs,mail:c.mail,use:c.use});return {ok:true,code:x.code}}
+  const k=code();M.clist.push({row:M.clist.length+20,key,biz,rep:biz?'':c.rep,name:c.name,progs:c.progs,mail:c.mail,use:c.use,code:k,last:''});return {ok:true,code:k}}
+ if(b.action==='admin_c_code'){const x=M.clist.find(x=>x.row===b.row);x.code=code();return {ok:true,code:x.code}}
+ if(b.action==='admin_c_delete'){M.clist=M.clist.filter(x=>x.row!==b.row);return {ok:true}}
+ if(b.action==='admin_a_save'){const a=b.a;if(a.row){Object.assign(M.admins.find(x=>x.row===+a.row),{id:a.id,name:a.name,mail:a.mail,use:a.use})}else M.admins.push({row:M.admins.length+9,id:a.id,name:a.name,mail:a.mail,use:a.use,last:''});return {ok:true}}
+ if(b.action==='admin_a_delete'){M.admins=M.admins.filter(x=>x.row!==b.row);return {ok:true}}
+ if(b.action==='admin_f_add'){M.files.push({row:M.files.length+9,target:b.target,t:b.t,url:b.url});return {ok:true}}
+ if(b.action==='admin_f_delete'){M.files=M.files.filter(x=>x.row!==b.row);return {ok:true}}
+ if(b.action==='admin_room'){M.rooms.find(r=>r.prog===b.prog).url=b.url;return {ok:true}}
  return {ok:false,error:'unknown'};
 }
 async function api(body){
@@ -172,19 +254,66 @@ function render(){
  const rl=rf==='wait'?rwait:D.reqs;
  $('#reqlist').innerHTML=rl.length?rl.map(r=>`<div class="card ${/완료|보류/.test(r.st)?'':'new'}"><div class="d"><span>${fd(r.d)}</span><span class="st ${/완료/.test(r.st)?'done':/보류/.test(r.st)?'':'wait'}">${esc(r.st||'접수')}</span></div><h3>${esc(r.c)} → ${esc(r.to)}</h3><p><b>${esc(r.ty)}</b>${r.b?'\n'+esc(r.b):''}</p>${r.ct?`<div class="ct">요청 기업 연락처 ${telLink(r.ct)}</div>`:''}<div class="row"><button type="button" class="sub2" data-rq="${r.id}" data-st="연결완료">연결완료</button><button type="button" class="sub2" data-rq="${r.id}" data-st="보류">보류</button><button type="button" class="sub2" data-rq="${r.id}" data-st="접수">처리 전으로</button></div></div>`).join(''):`<div class="empty">${rf==='wait'?'처리할 요청이 없습니다.':'아직 들어온 요청이 없습니다.'}</div>`;
  if(!$('#tg').children.length)$('#tg').innerHTML=['전체',...(D.progs||[])].map((p,i)=>`<label><input type="checkbox" value="${esc(p)}" ${i===0?'checked':''}><span>${esc(p)}</span></label>`).join('');
+ renderCo();renderSet();
  $('#nlist').innerHTML=D.notices.length?D.notices.map(n=>`<div class="card"><div class="d"><span>${fd(n.d)}</span><span class="st">${esc(n.target||'전체')}</span>${n.pin?'<span class="st wait">고정</span>':''}${n.mailed?`<span>· 메일 보냄</span>`:''}</div><h3>${esc(n.t)}</h3><p>${esc(n.b)}</p><div class="row"><button type="button" class="sub2" data-del="${n.id}" data-t="${esc(n.t)}">${armed===n.id?'한 번 더 누르면 삭제':'삭제'}</button></div></div>`).join(''):'<div class="empty">올린 공지가 없습니다.</div>';
+}
+const APP=location.href.replace(/admin\.html.*$/,'');
+let cq='',cf='',coEdit=null;
+function renderCo(){
+ const L=D.clist||[];
+ $('#co-f').innerHTML=['전체',...(D.progs||[])].map(p=>`<button type="button" class="${(cf||'전체')===p?'on':''}" data-cf="${esc(p)}">${esc(p)} <small>${p==='전체'?L.length:L.filter(c=>c.progs.includes(p)).length}</small></button>`).join('');
+ const q=cq.replace(/[\s-]/g,'').toLowerCase();
+ const list=L.filter(c=>(!cf||cf==='전체'||c.progs.includes(cf))&&(!q||(c.name+c.biz+c.rep).replace(/\s/g,'').toLowerCase().includes(q))).sort((a,b)=>(a.name||a.rep).localeCompare(b.name||b.rep,'ko'));
+ $('#co-n').textContent=`${list.length}곳`+(list.length!==L.length?` / 전체 ${L.length}곳`:'');
+ $('#colist').innerHTML=list.length?list.map(c=>`<button type="button" class="co ${c.use?'':'off'}" data-co="${c.row}"><b>${esc(c.name||('예비창업자 '+c.rep))}${c.use?'':' · 사용중지'}</b><span class="cd">${esc(c.code)||'-'}<span>접속코드</span></span><small>${c.biz?esc(c.biz.replace(/(\d{3})(\d{2})(\d{5})/,'$1-$2-$3')):'대표자 '+esc(c.rep)}${c.last?' · 최근접속 '+fd(c.last):' · 미접속'}</small><span class="pg">${c.progs.map(p=>`<i>${esc(p)}</i>`).join('')||'<i>프로그램 없음</i>'}</span></button>`).join(''):'<div class="empty">조건에 맞는 기업이 없습니다.</div>';
+}
+function renderSet(){
+ $('#rooms').innerHTML=(D.rooms||[]).map(r=>`<form class="rm" data-room="${esc(r.prog)}"><b>${esc(r.prog)}</b><input type="text" inputmode="url" value="${esc(r.url)}" placeholder="https://open.kakao.com/o/..." aria-label="${esc(r.prog)} 오픈채팅 링크"><button class="sub2" type="submit">저장</button></form>`).join('');
+ $('#files').innerHTML=(D.files||[]).length?D.files.map(f=>`<div class="li"><div><b>${esc(f.t)}</b><small>${esc(f.target)} · <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a></small></div><button type="button" class="sub2 danger" data-fdel="${f.row}" data-t="${esc(f.t)}">${armed==='f'+f.row?'한 번 더':'삭제'}</button></div>`).join(''):'<p class="hint" style="margin:8px 0 0">등록된 자료가 없습니다.</p>';
+ if(!$('#ff-tg').children.length)$('#ff-tg').innerHTML=['전체',...(D.progs||[])].map((p,i)=>`<label><input type="checkbox" value="${esc(p)}" ${i===0?'checked':''}><span>${esc(p)}</span></label>`).join('');
+ $('#admins').innerHTML=(D.admins||[]).map(a=>`<div class="li"><div><b>${esc(a.name||a.id)}</b> <small style="display:inline">${esc(a.id)}${a.use?'':' · 사용중지'}${a.id===D.myid?' · 나':''}</small><small>${esc(a.mail)||'메일 없음'}${a.last?' · 최근 '+fd(a.last):''}</small></div><button type="button" class="sub2" data-ad="${a.row}">수정</button></div>`).join('');
+}
+function chipsHTML(sel){return (D.progs||[]).map(p=>`<label><input type="checkbox" name="pg" value="${esc(p)}" ${sel.includes(p)?'checked':''}><span>${esc(p)}</span></label>`).join('')}
+function openSheet(h){$('#sheet-in').innerHTML=h;$('#sheet').classList.add('on');setTimeout(()=>$('#sheet-in').querySelector('input:not([type=radio]):not([type=checkbox]),textarea')?.focus(),50)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#sheet-in').innerHTML='';coEdit=null;armed=null}
+function guideText(c,code){return `[경북 해양수산 창업투자지원사업 사업길라잡이]\n${c.name||'예비창업자 '+c.rep} 담당자님, 아래 앱에서 우리 회사 할 일과 서류를 확인하세요.\n\n앱 주소: ${APP}\n${c.biz?'사업자등록번호: '+c.biz.replace(/(\d{3})(\d{2})(\d{5})/,'$1-$2-$3'):'대표자명: '+c.rep}\n접속코드: ${code}\n\n휴대폰 크롬에서 주소를 열고 메뉴 → 홈 화면에 추가를 누르면 앱처럼 쓸 수 있습니다.\n문의: (재)환동해산업연구원 기업지원팀 054-780-3462`}
+function coForm(c){
+ coEdit=c||null;const pre=c?!c.biz&&!!c.rep:false;
+ openSheet(`<h3 id="sh-t">${c?'기업 수정':'기업 추가'}</h3><form id="cof">
+  <div class="seg2" role="radiogroup" aria-label="구분"><label><input type="radio" name="ty" value="biz" ${pre?'':'checked'}><span>사업자</span></label><label><input type="radio" name="ty" value="pre" ${pre?'checked':''}><span>예비창업자</span></label></div>
+  <label id="cf-bizl" ${pre?'hidden':''}>사업자등록번호<input type="text" id="cf-biz" inputmode="numeric" maxlength="12" value="${esc(c?.biz||'')}" placeholder="숫자 10자리"></label>
+  <label id="cf-repl" ${pre?'':'hidden'}>대표자명<input type="text" id="cf-rep" maxlength="40" value="${esc(c?.rep||'')}"></label>
+  <label>기업명${pre?' <small style="font-weight:400;color:var(--mute)">(선택)</small>':''}<input type="text" id="cf-name" maxlength="60" value="${esc(c?.name||'')}"></label>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;margin-bottom:6px">지원 프로그램</legend><div class="chips">${chipsHTML(c?.progs||[])}</div><p class="hint" style="margin:6px 0 0">국내전시 기업은 서울푸드·부산수산엑스포도 함께 고르면 해당 단톡방이 열립니다.</p></fieldset>
+  <label>담당자 메일 <small style="font-weight:400;color:var(--mute)">(공지·답변 메일 받을 곳)</small><input type="email" id="cf-mail" maxlength="100" value="${esc(c?.mail||'')}"></label>
+  <label class="ck"><input type="checkbox" id="cf-use" ${!c||c.use?'checked':''}>앱 사용 허용</label>
+  ${c?`<div class="codebox">접속코드<b>${esc(c.code)||'-'}</b><div class="row" style="justify-content:center"><button type="button" class="sub2" data-copy>안내 문구 복사</button><button type="button" class="sub2" data-recode>코드 새로 만들기</button></div></div>`:''}
+  <button class="go" type="submit">${c?'저장':'등록하고 접속코드 만들기'}</button>
+  <div class="row" style="justify-content:space-between">${c?`<button type="button" class="sub2 danger" data-codel>${'삭제'}</button>`:'<span></span>'}<button type="button" class="sub2" data-close>닫기</button></div>
+ </form>`);
+}
+function adForm(a){
+ openSheet(`<h3 id="sh-t">${a?'관리자 수정':'관리자 추가'}</h3><form id="adf" data-row="${a?a.row:''}" data-old="${esc(a?.id||'')}">
+  <label>아이디 <small style="font-weight:400;color:var(--mute)">(영문·숫자)</small><input type="text" id="af-id" maxlength="30" value="${esc(a?.id||'')}" autocomplete="off" required></label>
+  <label>이름<input type="text" id="af-name" maxlength="30" value="${esc(a?.name||'')}"></label>
+  <label>${a?'새 비밀번호 <small style="font-weight:400;color:var(--mute)">(바꿀 때만, 4자 이상)</small>':'비밀번호 (4자 이상)'}<input type="password" id="af-pw" maxlength="60" autocomplete="new-password" ${a?'':'required'}></label>
+  <label>메일<input type="email" id="af-mail" maxlength="100" value="${esc(a?.mail||'')}"></label>
+  <label class="ck"><input type="checkbox" id="af-use" ${!a||a.use?'checked':''}>로그인 허용</label>
+  <button class="go" type="submit">저장</button>
+  <div class="row" style="justify-content:space-between">${a&&a.id!==D.myid?`<button type="button" class="sub2 danger" data-addel>삭제</button>`:'<span></span>'}<button type="button" class="sub2" data-close>닫기</button></div>
+ </form>`);
 }
 function telLink(ct){const m=String(ct).match(/01[0-9][-\s]?\d{3,4}[-\s]?\d{4}/);return m?esc(ct).replace(esc(m[0]),`<a href="tel:${m[0].replace(/\D/g,'')}">${esc(m[0])}</a>`):esc(ct)}
 
 function show(v){
  if(!auth){document.body.classList.add('out');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-login'));$('#lg-demo').hidden=!DEMO;return}
  document.body.classList.remove('out');
- if(!['ask','req','notice'].includes(v))v='ask';
+ if(!['ask','req','notice','co','set'].includes(v))v='ask';
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  scrollTo(0,0);
 }
-function logout(){auth=null;ls.del('gb_admin');D={asks:[],reqs:[],notices:[],progs:[]};$('#tg').innerHTML='';show()}
+function logout(){auth=null;ls.del('gb_admin');D={asks:[],reqs:[],notices:[],progs:[]};$('#tg').innerHTML='';$('#ff-tg').innerHTML='';closeSheet();show()}
 async function login(f){
  const id=$('#lg-id').value.trim(),pw=$('#lg-pw').value,btn=$('#lg-btn');$('#lg-err').textContent='';
  btn.disabled=true;btn.textContent='확인 중...';
@@ -205,17 +334,54 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='logout'){logout();return}
  if(b.id==='reload'){load();return}
+ if(b.dataset.close!==undefined){closeSheet();return}
+ if(b.dataset.coNew!==undefined){coForm(null);return}
+ if(b.dataset.co){coForm((D.clist||[]).find(c=>c.row===+b.dataset.co));return}
+ if(b.dataset.cf){cf=b.dataset.cf;renderCo();return}
+ if(b.dataset.adNew!==undefined){adForm(null);return}
+ if(b.dataset.ad){adForm((D.admins||[]).find(a=>a.row===+b.dataset.ad));return}
+ if(b.dataset.copy!==undefined&&coEdit){const t=guideText(coEdit,coEdit.code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('안내 문구를 복사했어요. 카톡·문자에 붙여 넣으세요.'),()=>toast('복사하지 못했어요'));return}
+ if(b.dataset.recode!==undefined&&coEdit){if(armed!=='rc'){armed='rc';b.textContent='한 번 더 누르면 변경';return}armed=null;const c=coEdit;act({action:'admin_c_code',row:c.row,key:c.key},r=>'새 접속코드: '+r.code+' (이전 코드는 더 이상 안 됩니다)',b).then(r=>{if(r){const n=(D.clist||[]).find(x=>x.key===c.key);if(n)coForm(n)}});return}
+ if(b.dataset.codel!==undefined&&coEdit){if(armed!=='cd'){armed='cd';b.textContent='한 번 더 누르면 삭제';return}armed=null;act({action:'admin_c_delete',row:coEdit.row,key:coEdit.key},'기업을 삭제했어요',b).then(r=>{if(r)closeSheet()});return}
+ if(b.dataset.addel!==undefined){const f=$('#adf');if(armed!=='ad'){armed='ad';b.textContent='한 번 더 누르면 삭제';return}armed=null;act({action:'admin_a_delete',row:+f.dataset.row,oldId:f.dataset.old},'관리자를 삭제했어요',b).then(r=>{if(r)closeSheet()});return}
+ if(b.dataset.fdel){const k='f'+b.dataset.fdel;if(armed!==k){armed=k;renderSet();return}armed=null;act({action:'admin_f_delete',row:+b.dataset.fdel,t:b.dataset.t},'자료를 지웠어요',b);return}
  if(b.dataset.af){af=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>x.classList.toggle('on',x===b));render()}
  else if(b.dataset.rf){rf=b.dataset.rf;document.querySelectorAll('[data-rf]').forEach(x=>x.classList.toggle('on',x===b));render()}
  else if(b.dataset.rq){act({action:'admin_request_status',row:+b.dataset.rq,st:b.dataset.st},'상태를 "'+b.dataset.st+'"(으)로 바꿨어요',b)}
  else if(b.dataset.del){const id=+b.dataset.del;if(armed!==id){armed=id;render();setTimeout(()=>{if(armed===id){armed=null;render()}},4000);return}armed=null;act({action:'admin_notice_delete',row:id,t:b.dataset.t},'공지를 지웠어요',b)}
 });
+document.addEventListener('input',e=>{if(e.target.id==='co-q'){cq=e.target.value;renderCo()}});
 document.addEventListener('change',e=>{
+ if(e.target.name==='ty'){const pre=e.target.value==='pre';$('#cf-bizl').hidden=pre;$('#cf-repl').hidden=!pre;return}
+ if(e.target.closest('#ff-tg')){const all=$('#ff-tg input[value="전체"]');if(e.target===all&&all.checked)$('#ff-tg').querySelectorAll('input').forEach(i=>{if(i!==all)i.checked=false});else if(e.target!==all&&e.target.checked)all.checked=false;return}
  if(e.target.closest('#tg')){const all=$('#tg input[value="전체"]');if(e.target===all&&all.checked)$('#tg').querySelectorAll('input').forEach(i=>{if(i!==all)i.checked=false});else if(e.target!==all&&e.target.checked)all.checked=false}
 });
 addEventListener('submit',async e=>{
  const f=e.target;e.preventDefault();
  if(f.id==='loginf'){login(f);return}
+ if(f.id==='cof'){
+  const pre=f.querySelector('input[name=ty]:checked').value==='pre',c=coEdit;
+  const body={row:c?.row||'',key:c?.key||'',biz:pre?'':$('#cf-biz').value,rep:pre?$('#cf-rep').value:'',name:$('#cf-name').value,progs:[...f.querySelectorAll('input[name=pg]:checked')].map(i=>i.value),mail:$('#cf-mail').value,use:$('#cf-use').checked};
+  if(!pre&&body.biz.replace(/\D/g,'').length!==10){toast('사업자등록번호 10자리를 확인해 주세요');return}
+  if(pre&&!body.rep.trim()){toast('대표자명을 적어 주세요');return}
+  if(!body.progs.length){toast('지원 프로그램을 하나 이상 골라 주세요');return}
+  const r=await act({action:'admin_c_save',c:body},c?'저장했어요':null,f.querySelector('.go'));
+  if(r&&!c){const key=pre?'예비:'+body.rep.replace(/\s/g,''):body.biz.replace(/\D/g,'');const n=(D.clist||[]).find(x=>x.key===key);if(n){coForm(n);toast('등록했어요. 접속코드 '+r.code)}}
+  else if(r)closeSheet();
+  return}
+ if(f.id==='adf'){
+  const a={row:f.dataset.row,oldId:f.dataset.old,id:$('#af-id').value.trim(),name:$('#af-name').value,pw:$('#af-pw').value,mail:$('#af-mail').value,use:$('#af-use').checked};
+  const mine=a.oldId&&a.oldId===D.myid;
+  if(mine&&(a.pw||a.id!==auth.id)){const btn=f.querySelector('.go');btn.disabled=true;try{const r=await api({action:'admin_a_save',a});if(!r.ok){toast(r.error||'저장하지 못했어요');return}auth={id:a.id,pw:a.pw||auth.pw};ls.set('gb_admin',auth);toast('저장했어요');closeSheet();await load(true)}catch(e){toast('서버에 연결하지 못했어요.')}finally{btn.disabled=false}return}
+  const r=await act({action:'admin_a_save',a},'저장했어요',f.querySelector('.go'));
+  if(r)closeSheet();
+  return}
+ if(f.dataset.room){await act({action:'admin_room',prog:f.dataset.room,url:f.querySelector('input').value.trim()},'단톡방 링크를 저장했어요',f.querySelector('button'));return}
+ if(f.id==='ff'){
+  const tg=[...$('#ff-tg').querySelectorAll('input:checked')].map(i=>i.value);
+  const r=await act({action:'admin_f_add',target:!tg.length||tg.includes('전체')?'전체':tg.join(', '),t:$('#ff-t').value.trim(),url:$('#ff-u').value.trim()},'자료를 등록했어요',f.querySelector('button'));
+  if(r){$('#ff-t').value='';$('#ff-u').value=''}
+  return}
  if(f.dataset.ask){const text=f.querySelector('textarea').value.trim();if(!text)return;await act({action:'admin_answer',row:+f.dataset.ask,t:f.dataset.t,text},'답변을 보냈어요. 기업 앱과 메일로 전달됩니다.',f.querySelector('button'));return}
  if(f.id==='nf'){
   const tg=[...$('#tg').querySelectorAll('input:checked')].map(i=>i.value);
@@ -225,6 +391,8 @@ addEventListener('submit',async e=>{
  }
 });
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))closeSheet()});
 if(auth){show(location.hash.slice(1));load(true)}else show();
 </script>
 </body>
